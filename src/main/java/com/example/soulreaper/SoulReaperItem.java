@@ -54,14 +54,14 @@ public class SoulReaperItem extends Item {
 
     /** 攻撃が当たったとき、収めた魂のMobなら即死させる */
     @Override
-    public void postHit(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+    public boolean postHit(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         if (target.isAlive()
                 && attacker instanceof PlayerEntity player
                 && player.getWorld() instanceof ServerWorld world
                 && hasSoulFor(stack, target.getType())) {
             target.damage(world, world.getDamageSources().playerAttack(player), 1_000_000f);
         }
-        super.postHit(stack, target, attacker);
+        return super.postHit(stack, target, attacker);
     }
 
     public static boolean hasSoulFor(ItemStack sword, EntityType<?> type) {
