@@ -26,7 +26,7 @@ public class ModItems {
 
     public static final Item SOUL_REAPER = register("soul_reaper",
             SoulReaperItem::new,
-            new Item.Settings().sword(SOUL_MATERIAL, 3.0f, -2.4f));
+            SOUL_MATERIAL.applySwordSettings(new Item.Settings(), 3.0f, -2.4f));
 
     public static final Item SOUL = register("soul", SoulItem::new, new Item.Settings());
 
